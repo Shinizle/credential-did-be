@@ -1,0 +1,9 @@
+ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS full_name        VARCHAR(255),
+    ADD COLUMN IF NOT EXISTS phone            VARCHAR(20) UNIQUE,
+    ADD COLUMN IF NOT EXISTS nik              VARCHAR(16),
+    ADD COLUMN IF NOT EXISTS identity_score   INTEGER NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS hara_token_balance NUMERIC(18,8) NOT NULL DEFAULT 125.0,
+    ADD COLUMN IF NOT EXISTS storage_provider VARCHAR(50) NOT NULL DEFAULT 'device';
+
+CREATE INDEX IF NOT EXISTS idx_users_phone_profile ON users(phone) WHERE phone IS NOT NULL;
